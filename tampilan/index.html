@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Temukan lowongan magang dan karir, lalu kirim lamaran dengan mudah.">
+  <title>Portal Karir | Lowongan Magang dan Karir</title>
+  <link rel="stylesheet" href="gaya.css">
+  <script src="aplikasi.js" defer></script>
+</head>
+<body>
+  <header class="bilah-atas">
+    <a class="merek" href="beranda.html" aria-label="Portal Karir, beranda">
+      <span class="merek-tanda" aria-hidden="true">PK</span>
+      <span>Portal<span class="merek-tebal">Karir</span></span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <a href="#lowongan">Lowongan</a>
+      <a href="login.html">Login Admin</a>
+      <a class="tautan-tombol" href="#lamar">Kirim Lamaran</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pembuka" aria-labelledby="judul-utama">
+      <div class="pembuka-isi">
+        <p class="label-atas">LANGKAH PERTAMA MENUJU MASA DEPAN</p>
+        <h1 id="judul-utama">Temukan tempat untuk <span>bertumbuh.</span></h1>
+        <p class="pembuka-deskripsi">
+          Jelajahi kesempatan magang dan karir dari berbagai perusahaan.
+          Perjalanan profesionalmu bisa dimulai hari ini.
+        </p>
+        <a class="tombol tombol-utama" href="#lowongan">Lihat lowongan <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="pembuka-hiasan" aria-hidden="true">
+        <div class="kartu-hiasan">
+          <span class="hiasan-bulat">+</span>
+          <span class="hiasan-garis"></span>
+          <span class="hiasan-kotak"></span>
+          <span class="hiasan-keterangan">Peluang baru menantimu</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bagian-lowongan" id="lowongan" aria-labelledby="judul-lowongan">
+      <div class="judul-bagian">
+        <div>
+          <p class="label-atas">PILIHAN UNTUKMU</p>
+          <h2 id="judul-lowongan">Lowongan terbaru</h2>
+        </div>
+        <p id="pesan-lowongan" class="pesan" role="status" aria-live="polite">Memuat lowongan...</p>
+      </div>
+      <div id="daftar-lowongan" class="kisi-lowongan"></div>
+    </section>
+
+    <section class="bagian-lamaran" id="lamar" aria-labelledby="judul-lamaran">
+      <div class="lamaran-pengantar">
+        <p class="label-atas">MULAI LANGKAHMU</p>
+        <h2 id="judul-lamaran">Kirim lamaran</h2>
+        <p>Isi data diri dengan benar. Tim perusahaan akan meninjau lamaranmu.</p>
+        <div class="catatan-privasi">
+          <span aria-hidden="true">i</span>
+          <p>Pastikan informasi kontak yang kamu berikan aktif dan dapat dihubungi.</p>
+        </div>
+      </div>
+
+      <form id="form-lamaran" class="form-lamaran">
+        <label for="pilihan-lowongan">Lowongan yang dilamar <span aria-hidden="true">*</span></label>
+        <select id="pilihan-lowongan" name="lowongan" required disabled>
+          <option value="">Memuat pilihan lowongan...</option>
+        </select>
+
+        <div class="baris-form">
+          <div class="kolom-form">
+            <label for="nama">Nama lengkap <span aria-hidden="true">*</span></label>
+            <input id="nama" name="nama" type="text" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="kolom-form">
+            <label for="umur">Umur <span aria-hidden="true">*</span></label>
+            <input id="umur" name="umur" type="number" min="1" max="120" inputmode="numeric" required>
+          </div>
+        </div>
+
+        <label for="alamat">Alamat <span aria-hidden="true">*</span></label>
+        <textarea id="alamat" name="alamat" rows="3" maxlength="500" autocomplete="street-address" required></textarea>
+
+        <label for="kontak">Kontak <span class="label-opsional">(opsional)</span></label>
+        <input id="kontak" name="kontak" type="text" autocomplete="tel" maxlength="100" placeholder="Nomor telepon atau email">
+
+        <label for="catatan">Catatan <span class="label-opsional">(opsional)</span></label>
+        <textarea id="catatan" name="catatan" rows="3" maxlength="500" placeholder="Ceritakan hal yang ingin disampaikan"></textarea>
+
+        <button id="tombol-kirim" class="tombol tombol-utama tombol-kirim" type="submit" disabled>
+          Kirim lamaran <span aria-hidden="true">→</span>
+        </button>
+        <p id="pesan-lamaran" class="pesan" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="kaki-halaman">
+    <a class="merek" href="beranda.html">
+      <span class="merek-tanda" aria-hidden="true">PK</span>
+      <span>Portal<span class="merek-tebal">Karir</span></span>
+    </a>
+    <p>Temukan kesempatan, mulai perjalananmu.</p>
+  </footer>
+</body>
+</html>

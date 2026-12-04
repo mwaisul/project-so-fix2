@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Admin | Portal Karir</title>
+  <link rel="stylesheet" href="gaya.css">
+  <script src="aplikasi.js" defer></script>
+</head>
+<body>
+  <header class="bilah-atas">
+    <a class="merek" href="beranda.html" aria-label="Portal Karir, beranda">
+      <span class="merek-tanda" aria-hidden="true">PK</span>
+      <span>Portal<span class="merek-tebal">Karir</span></span>
+    </a>
+    <div class="admin-navigasi">
+      <a href="beranda.html">Lihat beranda</a>
+      <button id="tombol-keluar" class="tombol-keluar" type="button">Keluar</button>
+    </div>
+  </header>
+
+  <main id="dashboard-admin" class="halaman-admin">
+    <section class="admin-pembuka">
+      <p class="label-atas">AREA PERUSAHAAN</p>
+      <h1>Dashboard admin</h1>
+      <p>Kelola lowongan dan tinjau pelamar yang masuk.</p>
+    </section>
+
+    <section class="admin-bagian" aria-labelledby="judul-kelola-lowongan">
+      <div class="judul-admin">
+        <div>
+          <p class="label-atas">PUBLIKASI</p>
+          <h2 id="judul-kelola-lowongan">Kelola lowongan</h2>
+        </div>
+        <p id="pesan-admin-lowongan" class="pesan" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="admin-kolom">
+        <form id="form-admin-lowongan" class="form-admin">
+          <h3 id="judul-form-lowongan">Tambah lowongan</h3>
+          <label for="admin-id">ID <span aria-hidden="true">*</span></label>
+          <input id="admin-id" name="id" type="text" maxlength="60" required>
+
+          <label for="admin-posisi">Posisi <span aria-hidden="true">*</span></label>
+          <input id="admin-posisi" name="posisi" type="text" maxlength="120" required>
+
+          <label for="admin-perusahaan">Perusahaan <span aria-hidden="true">*</span></label>
+          <input id="admin-perusahaan" name="perusahaan" type="text" maxlength="120" required>
+
+          <label for="admin-lokasi">Lokasi <span class="label-opsional">(opsional)</span></label>
+          <input id="admin-lokasi" name="lokasi" type="text" maxlength="120">
+
+          <label for="admin-tipe">Tipe <span class="label-opsional">(opsional)</span></label>
+          <input id="admin-tipe" name="tipe" type="text" maxlength="80" placeholder="Magang atau Pekerjaan">
+
+          <label for="admin-deskripsi">Deskripsi <span class="label-opsional">(opsional)</span></label>
+          <textarea id="admin-deskripsi" name="deskripsi" rows="4" maxlength="1000"></textarea>
+
+          <div class="aksi-form-admin">
+            <button id="tombol-simpan-lowongan" class="tombol tombol-utama" type="submit">Tambah lowongan</button>
+            <button id="tombol-batal-edit" class="tombol tombol-sekunder" type="button" hidden>Batal edit</button>
+          </div>
+        </form>
+
+        <div class="admin-daftar">
+          <h3>Lowongan saat ini</h3>
+          <div id="daftar-admin-lowongan" class="daftar-admin-kartu">
+            <p class="teks-kosong">Memuat lowongan...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-bagian" aria-labelledby="judul-pelamar">
+      <div class="judul-admin">
+        <div>
+          <p class="label-atas">TINJAUAN</p>
+          <h2 id="judul-pelamar">Data pelamar</h2>
+        </div>
+        <p id="pesan-admin-pelamar" class="pesan" role="status" aria-live="polite"></p>
+      </div>
+      <div id="daftar-admin-pelamar" class="daftar-admin-pelamar">
+        <p class="teks-kosong">Memuat data pelamar...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kaki-halaman">
+    <a class="merek" href="beranda.html">
+      <span class="merek-tanda" aria-hidden="true">PK</span>
+      <span>Portal<span class="merek-tebal">Karir</span></span>
+    </a>
+    <p>Dashboard pengelolaan Portal Karir</p>
+  </footer>
+</body>
+</html>

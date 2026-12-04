@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Admin | Portal Karir</title>
+  <link rel="stylesheet" href="gaya.css">
+  <script src="aplikasi.js" defer></script>
+</head>
+<body>
+  <header class="bilah-atas">
+    <a class="merek" href="beranda.html" aria-label="Portal Karir, beranda">
+      <span class="merek-tanda" aria-hidden="true">PK</span>
+      <span>Portal<span class="merek-tebal">Karir</span></span>
+    </a>
+    <a class="tautan-tombol" href="beranda.html">Kembali ke beranda</a>
+  </header>
+
+  <main class="halaman-login">
+    <section class="kartu-login" aria-labelledby="judul-login">
+      <div class="login-tanda" aria-hidden="true">PK</div>
+      <p class="label-atas">AREA PERUSAHAAN</p>
+      <h1 id="judul-login">Masuk ke akun admin</h1>
+      <p class="login-pengantar">Kelola informasi lowongan dan tinjau lamaran yang masuk.</p>
+
+      <form id="form-login" class="form-login">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" maxlength="100" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="100" required>
+
+        <button id="tombol-login" class="tombol tombol-utama" type="submit">Masuk</button>
+        <p id="pesan-login" class="pesan" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="catatan-sesi">Status login sementara disimpan di tab browser ini.</p>
+    </section>
+  </main>
+
+  <footer class="kaki-halaman">
+    <a class="merek" href="beranda.html">
+      <span class="merek-tanda" aria-hidden="true">PK</span>
+      <span>Portal<span class="merek-tebal">Karir</span></span>
+    </a>
+    <p>Portal Lowongan Magang dan Karir</p>
+  </footer>
+</body>
+</html>
