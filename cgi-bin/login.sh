@@ -1,7 +1,8 @@
 #!/bin/bash
 
-# Menentukan berkas akun admin yang disimpan sebagai satu baris JSON.
-FILE="../database/admin.json"
+# Menentukan berkas akun dari lokasi skrip, bukan direktori kerja Apache.
+DIREKTORI_PROYEK="$(cd "$(dirname "$0")/.." && pwd)"
+FILE="$DIREKTORI_PROYEK/database/admin.json"
 
 # Endpoint login hanya menerima kiriman POST berisi username dan password
 # pada dua baris teks terpisah.

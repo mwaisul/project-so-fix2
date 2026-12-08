@@ -1,7 +1,8 @@
 #!/bin/bash
 
-# Menentukan berkas JSON pelamar yang digunakan bersama oleh browser.
-FILE="../database/pelamar.json"
+# Menentukan berkas data dari lokasi skrip, bukan direktori kerja Apache.
+DIREKTORI_PROYEK="$(cd "$(dirname "$0")/.." && pwd)"
+FILE="$DIREKTORI_PROYEK/database/pelamar.json"
 
 # GET mengirimkan isi array JSON pelamar apa adanya ke browser.
 if [ "$REQUEST_METHOD" = "GET" ]; then

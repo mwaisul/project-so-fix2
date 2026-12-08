@@ -1,7 +1,8 @@
 #!/bin/bash
 
-# Menentukan berkas JSON lowongan yang digunakan bersama oleh browser.
-FILE="../database/lowongan.json"
+# Menentukan berkas data dari lokasi skrip, bukan direktori kerja Apache.
+DIREKTORI_PROYEK="$(cd "$(dirname "$0")/.." && pwd)"
+FILE="$DIREKTORI_PROYEK/database/lowongan.json"
 
 # GET mengirimkan isi array JSON lowongan apa adanya ke browser.
 if [ "$REQUEST_METHOD" = "GET" ]; then
