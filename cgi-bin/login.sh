@@ -7,29 +7,25 @@ FILE="$DIREKTORI_PROYEK/database/admin.json"
 # Endpoint login hanya menerima kiriman POST berisi username dan password
 # pada dua baris teks terpisah.
 if [ "$REQUEST_METHOD" = "POST" ]; then
-  read -r username
-  read -r password
+  IFS= read -r username
+  IFS= read -r password
 
-  # Memastikan data akun dapat dibaca sebelum memeriksa kredensial.
-  if [ -r "$FILE" ]; then
-    cat "$FILE" >/dev/null
-    read -r akun_json < "$FILE"
-
-    # Mencocokkan input dengan objek admin di dalam array JSON.
-    if [ "$akun_json" = "[{\"username\":\"$username\",\"password\":\"$password\"}]" ]; then
-      echo "Content-Type: text/plain; charset=utf-8"
-      echo ""
-      echo "sukses"
-    else
-      echo "Content-Type: text/plain; charset=utf-8"
-      echo ""
-      echo "gagal"
-    fi
-  else
+  if [ ! -r "$FILE" ]; then
     echo "Status: 500 Internal Server Error"
     echo "Content-Type: text/plain; charset=utf-8"
     echo ""
-    echo "Berkas admin tidak dapat dibaca."
+    echo "Data akun tidak dapat diperiksa."
+  else
+    username_akun=$(sed -n 's/.*"username"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$FILE")
+    password_akun=$(sed -n 's/.*"password"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$FILE")
+
+    echo "Content-Type: text/plain; charset=utf-8"
+    echo ""
+    if [ "$username" = "$username_akun" ] && [ "$password" = "$password_akun" ]; then
+      echo "sukses"
+    else
+      echo "gagal"
+    fi
   fi
 else
   # Menolak metode selain POST agar endpoint login tidak dipakai dengan cara lain.

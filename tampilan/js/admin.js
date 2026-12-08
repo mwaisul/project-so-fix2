@@ -1,5 +1,6 @@
 const URL_LOWONGAN = "/portal-karir/cgi-bin/lowongan.sh";
 const URL_LAMARAN = "/portal-karir/cgi-bin/lamaran.sh";
+const URL_AKUN = "/portal-karir/cgi-bin/akun.sh";
 
 function tampilkanPesan(elemen, teks, jenis) {
   elemen.textContent = teks;
@@ -20,12 +21,59 @@ if (dashboardAdmin) {
     const tombolSimpanLowongan = document.getElementById("tombol-simpan-lowongan");
     const tombolBatalEdit = document.getElementById("tombol-batal-edit");
     const tombolKeluar = document.getElementById("tombol-keluar");
+    const formAdminAkun = document.getElementById("form-admin-akun");
+    const pesanAdminAkun = document.getElementById("pesan-admin-akun");
+    const tombolSimpanAkun = document.getElementById("tombol-simpan-akun");
     const STATUS_PELAMAR = ["Menunggu", "Diterima", "Ditolak"];
 
     let dataLowonganAdmin = [];
     let dataPelamarAdmin = [];
     let idLowonganDiedit = null;
     let prosesSimpanStatus = false;
+
+    formAdminAkun.addEventListener("submit", async (peristiwa) => {
+      peristiwa.preventDefault();
+
+      const passwordSekarang = formAdminAkun.elements.password_sekarang.value;
+      const usernameBaru = formAdminAkun.elements.username_baru.value.trim();
+      const passwordBaru = formAdminAkun.elements.password_baru.value;
+      const konfirmasiPassword = formAdminAkun.elements.konfirmasi_password_baru.value;
+
+      if (passwordBaru !== konfirmasiPassword) {
+        tampilkanPesan(pesanAdminAkun, "Konfirmasi password baru tidak cocok.", "galat");
+        return;
+      }
+      if (!usernameBaru && !passwordBaru) {
+        tampilkanPesan(pesanAdminAkun, "Isi username baru atau password baru.", "galat");
+        return;
+      }
+
+      tombolSimpanAkun.disabled = true;
+      tampilkanPesan(pesanAdminAkun, "Menyimpan perubahan akun...", "info");
+
+      try {
+        const respons = await fetch(URL_AKUN, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain; charset=utf-8" },
+          body: `${passwordSekarang}\n${usernameBaru}\n${passwordBaru}\n`
+        });
+        const hasil = (await respons.text()).trim();
+        if (!respons.ok || hasil !== "sukses") {
+          throw new Error(hasil || `Server mengembalikan HTTP ${respons.status}.`);
+        }
+
+        formAdminAkun.reset();
+        tampilkanPesan(
+          pesanAdminAkun,
+          "Akun berhasil diperbarui. Perubahan berlaku saat login berikutnya.",
+          "sukses"
+        );
+      } catch (galat) {
+        tampilkanPesan(pesanAdminAkun, `Gagal memperbarui akun: ${galat.message}`, "galat");
+      } finally {
+        tombolSimpanAkun.disabled = false;
+      }
+    });
 
     async function ambilDaftar(url, namaData) {
       const respons = await fetch(url);

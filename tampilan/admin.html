@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard Admin | Portal Karir</title>
-  <link rel="stylesheet" href="gaya.css">
+  <link rel="stylesheet" href="style.css">
   <script src="js/admin.js" defer></script>
 </head>
 <body>
@@ -24,6 +24,34 @@
       <p class="label-atas">AREA PERUSAHAAN</p>
       <h1>Dashboard admin</h1>
       <p>Kelola lowongan dan tinjau pelamar yang masuk.</p>
+    </section>
+
+    <section class="admin-bagian" aria-labelledby="judul-akun-admin">
+      <div class="judul-admin">
+        <div>
+          <p class="label-atas">PENGATURAN</p>
+          <h2 id="judul-akun-admin">Akun admin</h2>
+        </div>
+        <p id="pesan-admin-akun" class="pesan" role="status" aria-live="polite"></p>
+      </div>
+      <form id="form-admin-akun" class="form-admin">
+        <h3>Ubah username atau password</h3>
+        <label for="password-sekarang">Password saat ini <span aria-hidden="true">*</span></label>
+        <input id="password-sekarang" name="password_sekarang" type="password" autocomplete="current-password" maxlength="100" required>
+
+        <label for="username-baru">Username baru <span class="label-opsional">(opsional)</span></label>
+        <input id="username-baru" name="username_baru" type="text" autocomplete="username" minlength="3" maxlength="100" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,99}" placeholder="Kosongkan jika tidak ingin mengubah username">
+
+        <label for="password-baru">Password baru <span class="label-opsional">(opsional)</span></label>
+        <input id="password-baru" name="password_baru" type="password" autocomplete="new-password" minlength="8" maxlength="100" pattern="[A-Za-z0-9]{8,100}" title="Gunakan 8-100 huruf dan angka.">
+
+        <label for="konfirmasi-password-baru">Konfirmasi password baru</label>
+        <input id="konfirmasi-password-baru" name="konfirmasi_password_baru" type="password" autocomplete="new-password" minlength="8" maxlength="100">
+
+        <div class="aksi-form-admin">
+          <button id="tombol-simpan-akun" class="tombol tombol-utama" type="submit">Simpan perubahan akun</button>
+        </div>
+      </form>
     </section>
 
     <section class="admin-bagian" aria-labelledby="judul-kelola-lowongan">
